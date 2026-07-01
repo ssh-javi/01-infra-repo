@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+bases:
+  - ../../base
+namespace: nodejs-dev
+
+# Tekton modificará automáticamente la sección de abajo:
+images:
+- name: mi-registry.io/nodejs-app
+  newName: mi-registry.io/nodejs-app
+  newTag: placeholder # El CI reemplazará esto con el commit SHA de Git
